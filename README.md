@@ -1,5 +1,10 @@
 # Universal RF Ceiling Fan
 
+<!-- ha-marketplace:exclude-start -->
+[![Open Marketplace Repository on My Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ArnyminerZ&repository=ha-rf-ceiling-fan&category=integration)
+[![Add Integration to My Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=custom_rf_fan)
+<!-- ha-marketplace:exclude-end -->
+
 A [Home Assistant](https://www.home-assistant.io/) custom integration that lets you control generic RF-remote-operated ceiling fans (and their integrated lights) as native `fan` and `light` entities.
 
 It works by learning the raw OOK codes transmitted by your existing physical remote and replaying them through a 433.92MHz transmitter exposed by the `radio_frequency` integration, so no remote hardware needs to be replaced.
@@ -17,18 +22,42 @@ It works by learning the raw OOK codes transmitted by your existing physical rem
 - A `radio_frequency` transmitter/receiver entity already configured in Home Assistant.
 - The physical remote for your fan/light, used once during setup to learn its codes.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### HACS
+### Via the Marketplace (Recommended)
 
-1. In HACS, go to **Integrations**, click the three-dot menu, and choose **Custom repositories**.
-2. Add `https://github.com/ArnyminerZ/ha-rf-ceiling-fan` as an **Integration**.
-3. Install "Universal RF Ceiling Fan" and restart Home Assistant.
+Starting with Home Assistant **2026.11**, HACS is built into Home Assistant as the **Marketplace**.
+
+1. Click the **Open Marketplace Repository on My Home Assistant** badge above, or add this repository manually:
+    * Go to **Settings > Marketplace**.
+    * Click the **3 dots** in the top right corner and select **Custom repositories**.
+    * Enter `https://github.com/ArnyminerZ/ha-rf-ceiling-fan`.
+    * Select **Integration** as the Category.
+    * Click **Add**.
+2. Search for "Universal RF Ceiling Fan" in the Marketplace and install it.
+3. Restart Home Assistant.
+
+### Via HACS (Home Assistant before 2026.11)
+
+On versions previous to 2026.11 the Marketplace does not exist, so use [HACS](https://hacs.xyz/) (Home Assistant Community Store) instead.
+
+1. Ensure HACS is installed in your Home Assistant instance.
+2. Add this repository as a custom repository in HACS (or use the badge above).
+    * Go to **HACS > Integrations**.
+    * Click the **3 dots** in the top right corner and select **Custom repositories**.
+    * Enter `https://github.com/ArnyminerZ/ha-rf-ceiling-fan`.
+    * Select **Integration** as the Category.
+    * Click **Add**.
+3. Search for "Universal RF Ceiling Fan" in HACS and install it.
+4. Restart Home Assistant.
 
 ### Manual
 
 1. Copy `custom_components/custom_rf_fan` into your Home Assistant `custom_components` directory.
 2. Restart Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Receiving the physical remote (ESPHome)
 
@@ -67,6 +96,7 @@ Configuration is done entirely through the UI:
 2. Select the `radio_frequency` transmitter entity to use.
 3. Follow the prompts to learn the fan and light toggle codes, and any optional features (speed steps, direction, dimming, color temperature).
 
+<!-- ha-marketplace:exclude-start -->
 ## Contributing
 
 Issues and pull requests are welcome at the [issue tracker](https://github.com/ArnyminerZ/ha-rf-ceiling-fan/issues).
