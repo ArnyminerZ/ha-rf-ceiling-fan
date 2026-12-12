@@ -1,8 +1,10 @@
 {
   "domain": "custom_rf_fan",
   "name": "Universal RF Ceiling Fan",
+  "categories": ["climate.fans_ventilation"],
   "codeowners": ["@ArnyminerZ"],
   "config_flow": true,
+  "connectivity": ["rf"],
   "dependencies": ["radio_frequency"],
   "documentation": "https://github.com/ArnyminerZ/ha-rf-ceiling-fan",
   "iot_class": "local_polling",
