@@ -4,6 +4,7 @@ from __future__ import annotations
 from homeassistant.components.select import SelectEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
@@ -46,13 +47,13 @@ class UniversalRFCalibrationSelect(SelectEntity):
         self._attr_current_option = "off"
 
     @property
-    def device_info(self):
+    def device_info(self) -> DeviceInfo:
         """Return device information."""
-        return {
-            "identifiers": {(DOMAIN, self._entry.entry_id)},
-            "name": "Universal RF Ceiling Fan",
-            "manufacturer": "Custom RF Fan",
-        }
+        return DeviceInfo(
+            identifiers={(DOMAIN, self._entry.entry_id)},
+            name="Universal RF Ceiling Fan",
+            manufacturer="Custom RF Fan",
+        )
 
     async def async_added_to_hass(self) -> None:
         """Run when entity about to be added to hass."""
